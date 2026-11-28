@@ -1937,9 +1937,25 @@
                 },
                 {
                     "name": "Estado de Salud SMART Avanzado",
-                    "description": "Abre un visor estilo CrystalDiskInfo para evaluar la salud física y temperatura de tus discos.",
+                    "description": "Analizador de salud física HDD/SSD/NVMe estilo CrystalDiskInfo: lee atributos SMART NVMe nativos (TBW, vida restante %, reserva, errores de medios) y SATA con umbrales reales, temperatura, horas de encendido y exportación HTML/IA.",
                     "command": "__INTERNAL__ --run-smart-info",
-                    "args": []
+                    "args": [
+                        {
+                            "name": "Modo de Visualización",
+                            "type": "radio_group",
+                            "options": [
+                                {
+                                    "name": "Abrir Visor Visual CrystalDisk (Recomendado)",
+                                    "flag": "--gui"
+                                },
+                                {
+                                    "name": "Auditoría SMART Completa en Consola (Solo lectura)",
+                                    "flag": "--cli"
+                                }
+                            ],
+                            "description": "Elige abrir el panel gráfico interactivo con pestañas por unidad o imprimir el informe SMART completo en la consola."
+                        }
+                    ]
                 },
                 {
                     "name": "Listar Discos Físicos y Salud (Get-PhysicalDisk)",

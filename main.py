@@ -55,9 +55,7 @@ if __name__ == "__main__":
         elif sys.argv[1] == "--run-smart-info":
             from functions import smart_info
             sys.argv.pop(1)
-            app = smart_info.SmartInfoApp()
-            app.mainloop()
-            sys.exit(0)
+            sys.exit(smart_info.main())
         elif sys.argv[1] == "--run-vault":
             from functions import credentials_vault_cli
             sys.argv.pop(1)
