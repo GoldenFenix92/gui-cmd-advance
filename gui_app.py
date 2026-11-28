@@ -2574,6 +2574,13 @@ class App(tb.Window):
         tb.Label(credits_win, text="Desarrollador: GOLDEN FENIX", font=("Segoe UI", 11, "bold")).pack(pady=(10, 2))
         tb.Label(credits_win, text="© 2026 GoldenFenix · Licencia MIT (Open Source)", font=("Segoe UI", 9), bootstyle="secondary").pack(pady=(0, 12))
 
+        tb.Label(
+            credits_win,
+            text="¿Te resultó útil? Apoya futuras actualizaciones:",
+            font=("Segoe UI", 9),
+            bootstyle="secondary",
+        ).pack(pady=(2, 6))
+
         paypal_url = (
             "https://www.paypal.com/donate/?business=thelionblack92%40gmail.com"
             "&no_recurring=0&item_name=Apoyo+a+GUI+CMD+Advance+-+Mejoras+y+proximas+actualizaciones"
@@ -2581,21 +2588,21 @@ class App(tb.Window):
         )
         tb.Button(
             credits_win,
-            text="Donar vía PayPal (Apoyar Actualizaciones)",
+            text="Apoyar con PayPal",
             bootstyle="warning",
             command=lambda: webbrowser.open(paypal_url),
-            width=34,
-        ).pack(pady=(4, 8))
+            width=26,
+        ).pack(pady=(0, 8))
 
         tb.Button(
             credits_win,
             text="Ver Repositorio en GitHub",
             bootstyle="info-outline",
             command=lambda: webbrowser.open("https://github.com/GoldenFenix92/gui-cmd-advance"),
-            width=34,
+            width=26,
         ).pack(pady=(0, 12))
 
-        tb.Button(credits_win, text="Cerrar", bootstyle="secondary", command=credits_win.destroy, width=16).pack(pady=(2, 16))
+        tb.Button(credits_win, text="Cerrar", bootstyle="secondary", command=credits_win.destroy, width=16).pack(pady=(2, 14))
         ui_theme.bring_to_front(credits_win)
 
     def open_process_manager(self):

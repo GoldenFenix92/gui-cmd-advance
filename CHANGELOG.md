@@ -4,6 +4,14 @@ Todos los cambios notables de **GUI CMD Advance** se documentan en este archivo 
 
 ---
 
+## [2.4.1-beta] — 2026-11-28
+
+### Agregado y Mejorado
+- **Apoyo al Proyecto (PayPal):** añadido botón compacto **"Apoyar con PayPal"** con llamado a la acción en el diálogo **Créditos** (`gui_app.py`) y badges oficiales en la cabecera y cierre de `README.md`.
+- **Auditoría Profunda de Servicios:** validación cruzada de todos los argumentos CLI de los 75 comandos en `commands_config.json`, verificación de arranque de las ventanas independientes (`AdvancedSearchApp`, `DuplicateFinderApp`, `OfficeDeployApp`, `SmartInfoApp`, `ProcessManagerApp`, `RamAuditorApp`, `VideoTrimmerApp`) y verificación de **107/107 pruebas unitarias**.
+
+---
+
 ## [2.4.0-beta] — 2026-11-28
 
 ### Agregado

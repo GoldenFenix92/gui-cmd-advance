@@ -4,7 +4,7 @@
 
 **La navaja suiza Open Source para Windows 10 y 11: Administración, Diagnóstico de Hardware, Memoria RAM, Almacenamiento, Seguridad, IA y Estudio Multimedia en una sola app portable.**
 
-[![Versión](https://img.shields.io/badge/versión-v2.4.0--beta-7A5AAB?style=for-the-badge)](VERSION)
+[![Versión](https://img.shields.io/badge/versión-v2.4.1--beta-7A5AAB?style=for-the-badge)](VERSION)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-34B86B?style=for-the-badge)](LICENSE)
 [![Plataforma](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/GoldenFenix92/gui-cmd-advance/releases)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
