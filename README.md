@@ -10,8 +10,9 @@
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![Pruebas](https://img.shields.io/badge/tests-107%20passing-34B86B?style=for-the-badge)](tests/)
 [![Portable](https://img.shields.io/badge/formato-Portable%20.EXE-E5A535?style=for-the-badge)](scripts/build_exe.py)
+[![Donar vía PayPal](https://img.shields.io/badge/Donar-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=thelionblack92%40gmail.com&no_recurring=0&item_name=Apoyo+a+GUI+CMD+Advance+-+Mejoras+y+proximas+actualizaciones&currency_code=USD)
 
-[TOP 10 Insignias](#-top-10-funciones-insignia) · [Qué Reemplaza](#-una-sola-app-reemplaza-10-utilidades) · [Catálogo (75 Comandos)](#-catálogo-completo-10-categorías--75-comandos) · [Instalación](#-instalación-y-uso-ejecutable-portable) · [Roadmap Estable](#-roadmap-hacia-la-primera-versión-estable) · [Contribuir](CONTRIBUTING.md)
+[TOP 10 Insignias](#-top-10-funciones-insignia) · [Qué Reemplaza](#-una-sola-app-reemplaza-10-utilidades) · [Catálogo (75 Comandos)](#-catálogo-completo-10-categorías--75-comandos) · [Instalación](#-instalación-y-uso-ejecutable-portable) · [Roadmap Estable](#-roadmap-hacia-la-primera-versión-estable) · [Apoyar vía PayPal](https://www.paypal.com/donate/?business=thelionblack92%40gmail.com&no_recurring=0&item_name=Apoyo+a+GUI+CMD+Advance+-+Mejoras+y+proximas+actualizaciones&currency_code=USD) · [Contribuir](CONTRIBUTING.md)
 
 </div>
 
@@ -208,9 +209,13 @@ La suite (ejecutada automáticamente en **GitHub Actions** sobre `windows-latest
 
 ---
 
-## Contribuir y Licencia
+## Apoyar el Proyecto, Contribuir y Licencia
 
-Las contribuciones, reportes de bugs y sugerencias son bienvenidos. Lee [CONTRIBUTING.md](CONTRIBUTING.md) y revisa el historial en [CHANGELOG.md](CHANGELOG.md).
+Si **GUI CMD Advance** te ahorra tiempo o te ayuda a rescatar equipos y archivos, puedes apoyar su desarrollo continuo y próximas actualizaciones con una donación voluntaria:
+
+[![Donar vía PayPal](https://img.shields.io/badge/Apoyar%20con%20PayPal-Donar-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=thelionblack92%40gmail.com&no_recurring=0&item_name=Apoyo+a+GUI+CMD+Advance+-+Mejoras+y+proximas+actualizaciones&currency_code=USD)
+
+Las contribuciones de código, reportes de bugs y sugerencias también son bienvenidos. Lee [CONTRIBUTING.md](CONTRIBUTING.md) y revisa el historial en [CHANGELOG.md](CHANGELOG.md).
 
 - **Autor Principal:** Golden Fenix
 - **Licencia:** Distribuido bajo licencia [MIT](LICENSE).
