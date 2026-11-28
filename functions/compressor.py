@@ -40,7 +40,10 @@ def ensure_requirements():
             safe_print("Error: Pillow no está disponible en el ejecutable compilado.")
             sys.exit(1)
         safe_print("Instalando Pillow para procesamiento de imágenes...")
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "Pillow"])
+        subprocess.check_call(
+            [sys.executable, "-m", "pip", "install", "Pillow"],
+            creationflags=_creation_flags(),
+        )
 
 
 def is_ffmpeg_installed():

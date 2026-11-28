@@ -440,7 +440,7 @@ class TestProjectIntegrity(unittest.TestCase):
                 if (
                     isinstance(node, ast.Call)
                     and isinstance(node.func, ast.Attribute)
-                    and node.func.attr in ("run", "Popen", "check_output", "call")
+                    and node.func.attr in ("run", "Popen", "check_output", "call", "check_call")
                     and isinstance(node.func.value, ast.Name)
                     and node.func.value.id == "subprocess"
                 ):
@@ -478,6 +478,79 @@ class TestProjectIntegrity(unittest.TestCase):
         self.assertGreaterEqual(len(themes), 30)
         self.assertTrue(ui_theme.is_dark_theme("bootstrap-dark"))
         self.assertFalse(ui_theme.is_dark_theme("bootstrap-light"))
+
+    def test_command_preview_and_catalog_audit_fixes(self):
+        import gui_app
+
+        cfg_path = os.path.join(PROJECT_ROOT, "resources", "commands_config.json")
+        with open(cfg_path, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+
+        # 1. Ningún comando PowerShell debe tener comillas dobles sin escapar dentro de -Command "..."
+        for cat in cfg["categories"]:
+            for cmd in cat["commands"]:
+                c = cmd["command"]
+                if "powershell" in c.lower() and '-Command "' in c:
+                    inner = c.split('-Command "', 1)[1]
+                    if inner.endswith('"'):
+                        inner = inner[:-1]
+                    bad = [i for i, ch in enumerate(inner) if ch == '"' and (i == 0 or inner[i - 1] != "\\")]
+                    self.assertEqual(bad, [], f"Comillas dobles sin escapar en {cmd['name']}: {bad}")
+
+        # 2. Verificar generación de comandos corregidos en gui_app.App.update_preview
+        app = gui_app.App()
+        app.withdraw()
+        try:
+            # 7-Zip Comprimir: password_double, --level 5, y Sin dividir omitido
+            app.cat_var.set("Archivos y Compresión")
+            app.on_category_change("Archivos y Compresión")
+            app.cmd_var.set("Comprimir Archivos (7-Zip)")
+            app.on_command_change("Comprimir Archivos (7-Zip)")
+            app.current_args_vars["Ruta Origen (Archivo o Carpeta)"]["var"].set(r"C:\test\src")
+            app.current_args_vars["Guardar Como (Destino)"]["var"].set(r"C:\test\out.7z")
+            app.current_args_vars["Contraseña (Opcional)"]["var"].set("Clave123")
+            app.current_args_vars["Nivel de Compresión"]["var"].set("--level 5")
+            app.current_args_vars["Dividir Archivo por Volúmenes"]["var"].set("Sin dividir")
+            app.update_preview()
+            prev_7z = app.preview_var.get()
+            self.assertIn("--pwd Clave123", prev_7z)
+            self.assertIn("--level 5", prev_7z)
+            self.assertNotIn("--split", prev_7z)
+
+            # 7-Zip Descomprimir: password_single incluido
+            app.cmd_var.set("Descomprimir Archivo (7-Zip)")
+            app.on_command_change("Descomprimir Archivo (7-Zip)")
+            app.current_args_vars["Contraseña (Si la tiene)"]["var"].set("MiClave")
+            app.update_preview()
+            self.assertIn("--pwd MiClave", app.preview_var.get())
+
+            # Robocopy: /R:3 /W:1 completo (sin truncar /W:1)
+            app.cmd_var.set("Clonado/Copia Segura (Robocopy)")
+            app.on_command_change("Clonado/Copia Segura (Robocopy)")
+            app.update_preview()
+            self.assertIn("/R:3 /W:1", app.preview_var.get())
+
+            # DISM: /Source:"..." sin espacio entre /Source: y la ruta
+            app.cat_var.set("Reparación y Mantenimiento")
+            app.on_category_change("Reparación y Mantenimiento")
+            app.cmd_var.set("Reparar Imagen del Sistema Windows (DISM)")
+            app.on_command_change("Reparar Imagen del Sistema Windows (DISM)")
+            app.current_args_vars["Archivo de origen (.wim/.esd)"]["var"].set(r"C:\My ISO\install.wim")
+            app.update_preview()
+            self.assertIn(r'/Source:"C:\My ISO\install.wim"', app.preview_var.get())
+
+            # Shutdown /l no debe incluir /t
+            app.cat_var.set("Sistema y Procesos")
+            app.on_category_change("Sistema y Procesos")
+            app.cmd_var.set("Administrador de Apagado Programado")
+            app.on_command_change("Administrador de Apagado Programado")
+            app.current_args_vars["Acción Principal"]["var"].set("/l")
+            app.update_preview()
+            prev_sd = app.preview_var.get()
+            self.assertIn("/l", prev_sd)
+            self.assertNotIn("/t", prev_sd)
+        finally:
+            app.destroy()
 
 
 if __name__ == "__main__":

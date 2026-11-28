@@ -122,10 +122,12 @@ if __name__ == "__main__":
                     sys.exit(1)
                 cmd.extend(["a", args.dest, args.src, "-bsp1", "-ssw"])
                 if args.pwd: cmd.append(f"-p{args.pwd}")
-                if args.level: cmd.append(args.level)
+                if args.level:
+                    lvl = str(args.level).strip()
+                    cmd.append(lvl if lvl.startswith("-mx=") else f"-mx={lvl}")
                 if args.threads: cmd.append(f"-mmt{args.threads}")
-                if args.split and args.split != "Sin dividir":
-                    split_val = args.split.split(" ")[0]
+                if args.split and str(args.split).strip().lower() not in ("sin dividir", "sin", "none", "0", ""):
+                    split_val = str(args.split).strip().split(" ")[0]
                     cmd.append(f"-v{split_val}")
                 safe_print("Comprimiendo...")
             elif args.action == "extract":
@@ -152,10 +154,11 @@ if __name__ == "__main__":
                 proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
                 for line in proc.stdout:
                     safe_print(line, end="")
-                proc.wait()
+                rc = proc.wait()
             except Exception as e:
                 safe_print(f"Error ejecutando 7z: {e}")
-            sys.exit(0)
+                sys.exit(1)
+            sys.exit(rc if rc is not None else 0)
         elif sys.argv[1] == "--run-media-repair":
             from functions import media_repair
             sys.argv.pop(1)

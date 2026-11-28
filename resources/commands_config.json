@@ -865,11 +865,11 @@
                             "options": [
                                 {
                                     "name": "Control Total a Administradores",
-                                    "flag": "/grant Administrators:F"
+                                    "flag": "/grant *S-1-5-32-544:F"
                                 },
                                 {
                                     "name": "Control Total a Todos (Everyone)",
-                                    "flag": "/grant Everyone:F"
+                                    "flag": "/grant *S-1-1-0:F"
                                 }
                             ],
                             "description": "A quien deseas concederle control total (Lectura/Escritura/Borrado)."
@@ -1090,19 +1090,19 @@
                             "options": [
                                 {
                                     "name": "Normal (Recomendado)",
-                                    "flag": "--level -mx=5"
+                                    "flag": "--level 5"
                                 },
                                 {
                                     "name": "Rápida",
-                                    "flag": "--level -mx=1"
+                                    "flag": "--level 1"
                                 },
                                 {
                                     "name": "Máxima (Ultra)",
-                                    "flag": "--level -mx=9"
+                                    "flag": "--level 9"
                                 },
                                 {
                                     "name": "Sin compresión (Solo guardar)",
-                                    "flag": "--level -mx=0"
+                                    "flag": "--level 0"
                                 }
                             ],
                             "description": "Selecciona el nivel de compresión."
@@ -1118,14 +1118,14 @@
                             "flag": "--split",
                             "type": "dropdown",
                             "options": [
-                                "Sin dividir",
-                                "10m (10 Megabytes)",
-                                "50m (50 Megabytes)",
-                                "100m (100 Megabytes)",
-                                "500m (500 Megabytes)",
-                                "1g (1 Gigabyte)",
-                                "2g (2 Gigabytes)",
-                                "4g (4 Gigabytes - Límite FAT32)"
+                                {"name": "Sin dividir", "value": ""},
+                                {"name": "10m (10 Megabytes)", "value": "10m"},
+                                {"name": "50m (50 Megabytes)", "value": "50m"},
+                                {"name": "100m (100 Megabytes)", "value": "100m"},
+                                {"name": "500m (500 Megabytes)", "value": "500m"},
+                                {"name": "1g (1 Gigabyte)", "value": "1g"},
+                                {"name": "2g (2 Gigabytes)", "value": "2g"},
+                                {"name": "4g (4 Gigabytes - Límite FAT32)", "value": "4g"}
                             ],
                             "description": "Si deseas dividir el archivo resultante en varias partes más pequeñas."
                         }
@@ -1230,9 +1230,9 @@
                             "name": "Reintentos en Error",
                             "type": "dropdown",
                             "options": [
-                                "/R:3 /W:1 (Recomendado)",
-                                "/R:0 /W:0 (Sin reintentos)",
-                                "/R:10 /W:3 (Redes inestables)"
+                                {"name": "/R:3 /W:1 (Recomendado)", "value": "/R:3 /W:1"},
+                                {"name": "/R:0 /W:0 (Sin reintentos)", "value": "/R:0 /W:0"},
+                                {"name": "/R:10 /W:3 (Redes inestables)", "value": "/R:10 /W:3"}
                             ],
                             "description": "Número de reintentos y segundos de espera si un archivo está bloqueado o la red falla."
                         },
@@ -1259,7 +1259,7 @@
                 {
                     "name": "Copiar Archivos y Carpetas (xcopy)",
                     "description": "Copia archivos y estructuras completas de directorios entre una ruta origen y destino (con opciones para subcarpetas, archivos ocultos y continuar ante errores). Para respaldos críticos se recomienda Robocopy.",
-                    "command": "xcopy",
+                    "command": "xcopy /i /y",
                     "args": [
                         {
                             "name": "Origen",
@@ -2053,7 +2053,7 @@
                 {
                     "name": "Recuperación de Archivos (WINFR)",
                     "description": "Herramienta oficial de Microsoft para recuperar archivos borrados o en discos formateados/RAW. Si no está instalada, te invitará a descargarla.",
-                    "command": "powershell -Command \"& {param($origen, $destino, $modo='/regular', $filtro) if([string]::IsNullOrWhiteSpace($origen)){ Write-Host 'Error: Selecciona la unidad de origen.'; exit 1 } $o = $origen.Trim(':') + ':'; if([string]::IsNullOrWhiteSpace($destino)){ Write-Host 'Error: Debes elegir una carpeta de destino.'; exit 1 } if(!(Get-Command winfr -ErrorAction SilentlyContinue)){ Write-Host 'WINFR no esta instalado. Abriendo Microsoft Store...'; Start-Process 'ms-windows-store://pdp/?ProductId=9N26S50LN705'; exit 1 } $argList = $o + ' \"' + $destino + '\" ' + $modo; if($filtro){ $argList += ' /n \"' + $filtro + '\"' } Write-Host 'Abriendo consola de WINFR para ver la barra de progreso y confirmar comandos (Presiona Y cuando lo pida)...'; Start-Process winfr -ArgumentList $argList -Wait; Write-Host 'Proceso finalizado.' }\"",
+                    "command": "powershell -Command \"& {param($origen, $destino, $modo='/regular', $filtro) if([string]::IsNullOrWhiteSpace($origen)){ Write-Host 'Error: Selecciona la unidad de origen.'; exit 1 } $o = $origen.Trim(':') + ':'; if([string]::IsNullOrWhiteSpace($destino)){ Write-Host 'Error: Debes elegir una carpeta de destino.'; exit 1 } if(!(Get-Command winfr -ErrorAction SilentlyContinue)){ Write-Host 'WINFR no esta instalado. Abriendo Microsoft Store...'; Start-Process 'ms-windows-store://pdp/?ProductId=9N26S50LN705'; exit 1 } $q = [char]34; $argList = $o + ' ' + $q + $destino + $q + ' ' + $modo; if($filtro){ $argList += ' /n ' + $q + $filtro + $q } Write-Host 'Abriendo consola de WINFR para ver la barra de progreso y confirmar comandos (Presiona Y cuando lo pida)...'; Start-Process winfr -ArgumentList $argList -Wait; Write-Host 'Proceso finalizado.' }\"",
                     "args": [
                         {
                             "name": "Unidad Origen (Corrupta)",

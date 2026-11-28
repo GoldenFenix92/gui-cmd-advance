@@ -1069,7 +1069,7 @@ class App(tb.Window):
                     if arg_data["type"] == "checkbox" and val != arg_data["flag"]:
                         continue
                     command_list.append(val)
-                elif arg_data["type"] in ["entry", "directory_entry", "file_entry", "save_file_entry", "wifi_radio_group", "netadapter_dropdown"]:
+                elif arg_data["type"] in ["entry", "directory_entry", "file_entry", "save_file_entry", "wifi_radio_group", "netadapter_dropdown", "password_single", "password_double"]:
                     if arg_data["type"] in ["directory_entry", "file_entry", "save_file_entry"]:
                         val = val.replace("/", "\\")
                     if any(c in val for c in [" ", ",", ";", "&", "|", "(", ")", "'"]) and not val.startswith('"'):
@@ -1078,18 +1078,28 @@ class App(tb.Window):
                         else:
                             val = f'"{val}"'
                     if arg_data["flag"]:
-                        command_list.append(arg_data["flag"])
-                    command_list.append(val)
+                        if arg_data["flag"].endswith(":"):
+                            command_list.append(f'{arg_data["flag"]}{val}')
+                        else:
+                            command_list.append(arg_data["flag"])
+                            command_list.append(val)
+                    else:
+                        command_list.append(val)
                 elif arg_data["type"] in ["drive_dropdown", "disk_dropdown", "disk_online_dropdown", "disk_offline_dropdown", "threads_dropdown", "dropdown"]:
                     opt_map = arg_data.get("option_map")
                     if opt_map and val in opt_map:
                         val_to_use = opt_map[val]
                     else:
                         val_to_use = val.split(" ")[0]
+                    if not val_to_use:
+                        continue
                     if arg_data["type"] in ["disk_dropdown", "disk_online_dropdown", "disk_offline_dropdown"] and val_to_use == "(Ningun":
                         continue
-                    if command_list[0].strip().lower() == "shutdown" and "/a" in command_list and arg_data["flag"] in ("/t", "/f"):
-                        continue
+                    if command_list[0].strip().lower() == "shutdown":
+                        if "/a" in command_list and arg_data["flag"] in ("/t", "/f"):
+                            continue
+                        if "/l" in command_list and arg_data["flag"] == "/t":
+                            continue
                     if arg_data["flag"]:
                         command_list.append(arg_data["flag"])
                     command_list.append(val_to_use)
