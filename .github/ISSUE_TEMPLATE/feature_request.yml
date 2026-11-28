@@ -1,0 +1,36 @@
+name: Proponer Nueva Función
+description: Sugiere un nuevo comando, herramienta visual o mejora para GUI CMD Advance.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: ¿Qué problema resuelve o qué necesidad cubre?
+      placeholder: Describe el caso de uso o la herramienta de Windows que te gustaría integrar.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solución propuesta
+      placeholder: Explica cómo debería funcionar en la interfaz o en la consola de GUI CMD Advance.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Categoría sugerida
+      options:
+        - Redes y Conectividad
+        - Sistema y Procesos
+        - Reparación y Mantenimiento
+        - Seguridad y Permisos
+        - Archivos y Compresión
+        - Almacenamiento y Salud SMART
+        - Recuperación de Datos
+        - Multimedia (FFmpeg)
+        - Interfaz / Temas / UX
+        - Otra
+    validations:
+      required: true

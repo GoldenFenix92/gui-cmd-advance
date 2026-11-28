@@ -1,0 +1,55 @@
+name: Reportar un Error (Bug)
+description: Ayúdanos a mejorar GUI CMD Advance reportando un fallo reproducible.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Versión de GUI CMD Advance
+      description: Indica la versión mostrada en la barra de título o en el archivo VERSION.
+      placeholder: "ej. 2.4.0-beta"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Sistema Operativo
+      options:
+        - Windows 11
+        - Windows 10
+    validations:
+      required: true
+  - type: dropdown
+    id: execution_mode
+    attributes:
+      label: Modo de Ejecución
+      options:
+        - Ejecutable portable (.exe) como Administrador
+        - Ejecutable portable (.exe) sin Administrador
+        - Código fuente Python (.venv)
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Función / Comando afectado
+      placeholder: "ej. Estado de Salud SMART Avanzado / Comprimir Archivos (7-Zip)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. Abrir categoría...
+        2. Seleccionar comando...
+        3. Presionar Ejecutar...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Salida de consola o crash.log
+      render: text
+      placeholder: Pega aquí la salida de la consola o el contenido de C:\GuiCmdAdvance\crash.log (sin contraseñas ni claves API).
