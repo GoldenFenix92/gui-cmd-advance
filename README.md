@@ -4,7 +4,7 @@
 
 **La navaja suiza Open Source para Windows 10 y 11: Administración, Diagnóstico de Hardware, Memoria RAM, Almacenamiento, Seguridad, IA y Estudio Multimedia en una sola app portable.**
 
-[![Versión](https://img.shields.io/badge/versión-v2.7.0--beta-7A5AAB?style=for-the-badge)](VERSION)
+[![Versión](https://img.shields.io/badge/versión-v2.7.0%20Estable-34B86B?style=for-the-badge)](VERSION)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-34B86B?style=for-the-badge)](LICENSE)
 [![Plataforma](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/GoldenFenix92/gui-cmd-advance/releases)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
@@ -37,7 +37,8 @@
 | **Rufus (Formateo)** | Formatear Disco Avanzado (GPT/MBR) | Protección `IsSystem`/`IsBoot` + progreso real `Get-StorageJob` |
 | **Sysinternals SDelete** | Borrado Seguro Irreversible | Plugin 1-clic, guardia de rutas críticas y detección SSD |
 | **7-Zip GUI** | Compresión, Extracción y Análisis 7-Zip | Multi-hilo, cifrado con contraseña y división por volúmenes |
-| **CMD / PowerShell** | 75 comandos + Combos Inteligentes + Reportes HTML | Sin memorizar sintaxis, advertencias previas y cola encadenada |
+| **ShowKeyPlus / slmgr** | Gestor y Respaldo de Licencias de Windows | Auditoría UEFI/Registro, respaldo pre-formateo, reinstalación y guía oficial |
+| **CMD / PowerShell** | 78 comandos + WinUtil + Win11Debloat + Combos | Sin memorizar sintaxis, advertencias previas y cola encadenada |
 
 ---
 
@@ -113,6 +114,14 @@ Exporta cualquier resultado en un archivo HTML autocontenido con perfil visual a
 
 ---
 
+### Bonus en v2.7.0 Estable: Gestor de Licencias de Windows, Chris Titus WinUtil y Win11Debloat
+- **Gestor y Respaldo de Licencias de Windows:** audita activación, canal (`Retail`, `OEM:DM` UEFI/MSDM, `Licencia Digital`, `Volume`), respalda tu clave en `.json`/`.txt` antes de formatear, reinstala/activa vía `slmgr.vbs` oficial y enlaza directamente a Microsoft Store y guías de licencias genuinas.
+- **Chris Titus Tech WinUtil y Raphire Win11Debloat:** integrados en **Reparación y Mantenimiento** con lanzadores limpios `-File`, selección de canal/modo, creación de Punto de Restauración y soporte de PowerShell 7.
+
+![Gestor y Respaldo de Licencias de Windows](docs/images/17_license_manager.png)
+
+---
+
 ## Catálogo Completo (10 Categorías — 78 Comandos)
 
 | # | Categoría | Comandos | Perfil de Reporte |
@@ -161,8 +170,8 @@ Exporta cualquier resultado en un archivo HTML autocontenido con perfil visual a
 No necesitas instalar Python ni Git para usar la aplicación:
 
 1. Descarga el binario portable desde [**GitHub Releases**](https://github.com/GoldenFenix92/gui-cmd-advance/releases).
-2. Ejecuta `Gui Cmd Advance Beta.exe` (o `Gui Cmd Advance.exe`) en **Windows 10 / 11**.
-3. Los datos de usuario, favoritos, reportes HTML y complementos descargables (`FFmpeg`, `FFmpeg Skill`, `7-Zip`, `SDelete`, `ODT`) se guardan de forma ordenada en `C:\GuiCmdAdvance`.
+2. Ejecuta **`Gui Cmd Advance.exe`** en **Windows 10 / 11**.
+3. Los datos de usuario, favoritos, reportes HTML, respaldos de licencia y complementos descargables (`FFmpeg`, `FFmpeg Skill`, `7-Zip`, `SDelete`, `ODT`) se guardan de forma ordenada en `C:\GuiCmdAdvance`.
 
 ---
 
@@ -178,13 +187,13 @@ pip install -r requirements.txt
 python main.py
 ```
 
-### Pruebas Automatizadas (**107 pruebas**) y CI
+### Pruebas Automatizadas (**113 pruebas**) y CI
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-La suite (ejecutada automáticamente en **GitHub Actions** sobre `windows-latest`) valida integridad de módulos, `HIDDEN_IMPORTS` de PyInstaller, sintaxis AST de PowerShell, higiene de código y pruebas funcionales de `smart_info`, `ram_auditor`, `video_trimmer`, `media_studio`, `drag_drop`, `compressor`, `media_repair`, `surface_scanner`, `usb_auditor`, `sdelete_runner`, `combo_engine`, `ai_engine`, `ui_theme` y `versioning`.
+La suite (ejecutada automáticamente en **GitHub Actions** sobre `windows-latest`) valida integridad de módulos, `HIDDEN_IMPORTS` de PyInstaller, sintaxis AST de PowerShell, higiene de código y pruebas funcionales de `smart_info`, `license_manager`, `ram_auditor`, `video_trimmer`, `media_studio`, `drag_drop`, `compressor`, `media_repair`, `surface_scanner`, `usb_auditor`, `sdelete_runner`, `combo_engine`, `ai_engine`, `ui_theme` y `versioning`.
 
 ### Compilación del Ejecutable Portable (`.exe`)
 
@@ -194,18 +203,19 @@ La suite (ejecutada automáticamente en **GitHub Actions** sobre `windows-latest
 
 ---
 
-## Roadmap hacia la Primera Versión Estable
+## Roadmap
 
-- [x] Catálogo consolidado de 75 comandos en 10 categorías con combos inteligentes y advertencias
+- [x] Catálogo consolidado de 78 comandos en 10 categorías con combos inteligentes y advertencias
 - [x] Interfaz Pulse Dark / Pulse Light redondeada 9-slice (`ttkbootstrap`)
 - [x] Suite Multimedia profesional (Compresor GPU, Recortador Visual, Estudio FFmpeg, FFmpeg Skill, Reparador reanudable, Drag & Drop UAC)
 - [x] Auditor y Optimizador nativo Win32/NT de Memoria RAM
 - [x] Analizador SMART estilo CrystalDiskInfo (NVMe nativo vía IOCTL + umbrales SATA + modo CLI)
-- [x] Auditoría completa de las 75 funciones y suite de 107 pruebas automatizadas + GitHub Actions CI
+- [x] Gestor y Respaldo de Licencias de Windows + Integración Chris Titus WinUtil y Raphire Win11Debloat
+- [x] Auditoría completa de funciones, **113 pruebas automatizadas** + GitHub Actions CI
 - [x] Kit Open Source completo (`LICENSE` MIT, `CONTRIBUTING.md`, `CHANGELOG.md`, `SECURITY.md`, plantillas de Issues/PR)
-- [ ] Verificación manual en hardware real de funciones administrativas/destructivas pendientes
-- [ ] Binario oficial firmado/verificado con hash SHA-256 en GitHub Releases (`v2.4.0` / primera versión **Estable**)
+- [x] **Primera Versión Estable publicada (`v2.7.0` — `Gui Cmd Advance.exe` con verificación SHA-256)**
 - [ ] Soporte multi-idioma (Español / Inglés) en interfaz y catálogo
+- [ ] Instalador opcional Winget / Scoop junto al binario portable
 
 ---
 

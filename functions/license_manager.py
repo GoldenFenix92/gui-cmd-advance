@@ -173,7 +173,7 @@ def classify_license_channel(channel_raw, oem_uefi_key="", reg_key="", descripti
     if "RETAIL" in ch or "RETAIL" in desc_u:
         if is_generic:
             return {
-                "channel_label": "Licencia Digital (Retail / Actualización)",
+                "channel_label": "Licencia Digital (Retail)",
                 "transferable": "Sí (vinculada a tu Cuenta Microsoft)",
                 "is_generic_digital": True,
                 "advice": (
@@ -614,7 +614,8 @@ class LicenseManagerApp(tb.Window):
         tb.Label(b2, text="Tipo de Licencia", font=("Segoe UI", 9, "bold")).pack()
         self.lbl_badge_channel = tb.Label(
             b2, text="--", font=("Segoe UI", 11, "bold"),
-            bootstyle="inverse-info", width=26, anchor="center", padding=(10, 12),
+            bootstyle="inverse-info", width=28, anchor="center", justify="center",
+            wraplength=240, padding=(10, 10),
         )
         self.lbl_badge_channel.pack(pady=(4, 0))
 

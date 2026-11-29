@@ -4,6 +4,17 @@ Todos los cambios notables de **GUI CMD Advance** se documentan en este archivo 
 
 ---
 
+## [2.7.0] — 2026-11-29 (Primera Versión Estable)
+
+### Hito de Lanzamiento Estable
+- Promoción oficial del canal Beta a la primera **Versión Estable (`v2.7.0` — `Gui Cmd Advance.exe`)** bajo licencia **MIT**, con **78 comandos**, **113 pruebas automatizadas** y CI en GitHub Actions.
+- Consolidación de todas las novedades acumuladas desde `v2.4.1-beta`:
+  - **Gestor y Respaldo de Licencias de Windows** (`functions/license_manager.py`, captura `17_license_manager.png`).
+  - **Chris Titus Tech Windows Utility (`WinUtil`)** con canales Estable/Dev, PowerShell 7 y lanzador seguro `-File`.
+  - **Raphire Win11Debloat** con modos Interactivo/Defaults/Lite, Punto de Restauración y lanzador seguro `-File`.
+
+---
+
 ## [2.7.0-beta] — 2026-11-29
 
 ### Agregado
