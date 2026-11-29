@@ -69,6 +69,7 @@ HIDDEN_IMPORTS = [
     "functions.ffmpeg_skill_runner",
     "functions.health_analyzer",
     "functions.interpreter_addon",
+    "functions.license_manager",
     "functions.media_repair",
     "functions.media_studio",
     "functions.name_sanitizer",

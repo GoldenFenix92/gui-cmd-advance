@@ -4,6 +4,17 @@ Todos los cambios notables de **GUI CMD Advance** se documentan en este archivo 
 
 ---
 
+## [2.6.0-beta] — 2026-11-29
+
+### Agregado
+- **Gestor y Respaldo de Licencias de Windows (`functions/license_manager.py`, `--run-license-manager`)**:
+  - Auditoría completa de estado de activación, edición, canal (`Retail`, `OEM:DM` UEFI/MSDM, `OEM:NONSLP`, `Volume:GVLK/MAK`, `Licencia Digital`), últimos 5 dígitos y claves OEM/Registro con enmascaramiento por defecto.
+  - Exportación e importación de respaldo pre-formateo (`.json` + `.txt`), reinstalación y activación oficial vía `slmgr.vbs` (`/ipk`, `/ato`, `/upk` + `/cpky`) con validación estricta base-24 de 25 caracteres y re-aplicación rápida de clave OEM UEFI.
+  - Pestaña informativa y accesos directos oficiales a **Configuración de Activación de Windows (`ms-settings:activation`)**, **Microsoft Store** y guía comparativa Retail vs OEM.
+  - Modo dual GUI (`--gui`) y CLI (`--cli`), exportación a Reporte HTML e integración con IA (con claves siempre enmascaradas).
+
+---
+
 ## [2.5.0-beta] — 2026-11-29
 
 ### Agregado

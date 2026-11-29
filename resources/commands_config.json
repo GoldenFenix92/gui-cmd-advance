@@ -527,6 +527,36 @@
                             "auto_command": "systeminfo"
                         }
                     ]
+                },
+                {
+                    "name": "Gestor y Respaldo de Licencias de Windows",
+                    "description": "Audita el estado y tipo de activación de Windows (Retail, OEM en placa base UEFI/MSDM, Licencia Digital o Volume/KMS), permite respaldar tu clave antes de formatear (.json/.txt), reinstalar/activar tu clave genuina vía slmgr.vbs y acceder a canales oficiales de compra Microsoft/OEM.",
+                    "command": "__INTERNAL__ --run-license-manager",
+                    "args": [
+                        {
+                            "name": "Modo de Operación",
+                            "type": "radio_group",
+                            "options": [
+                                {
+                                    "name": "Abrir Panel Visual de Licencias (Recomendado)",
+                                    "flag": "--gui"
+                                },
+                                {
+                                    "name": "Auditoría Rápida de Licencia en Consola (Solo lectura)",
+                                    "flag": "--cli"
+                                }
+                            ],
+                            "description": "Elige abrir el panel gráfico con respaldo, restaurador y guía oficial, o imprimir un resumen rápido en consola."
+                        }
+                    ],
+                    "combos": [
+                        {
+                            "command": "Información Detallada del Equipo (systeminfo)",
+                            "when": "after",
+                            "reason": "Complementa la auditoría de licencia con el inventario completo de hardware y compilación de Windows.",
+                            "auto_command": "systeminfo"
+                        }
+                    ]
                 }
             ]
         },

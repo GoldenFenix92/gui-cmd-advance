@@ -4,7 +4,7 @@
 
 **La navaja suiza Open Source para Windows 10 y 11: Administración, Diagnóstico de Hardware, Memoria RAM, Almacenamiento, Seguridad, IA y Estudio Multimedia en una sola app portable.**
 
-[![Versión](https://img.shields.io/badge/versión-v2.5.0--beta-7A5AAB?style=for-the-badge)](VERSION)
+[![Versión](https://img.shields.io/badge/versión-v2.6.0--beta-7A5AAB?style=for-the-badge)](VERSION)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-34B86B?style=for-the-badge)](LICENSE)
 [![Plataforma](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/GoldenFenix92/gui-cmd-advance/releases)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
@@ -12,13 +12,13 @@
 [![Portable](https://img.shields.io/badge/formato-Portable%20.EXE-E5A535?style=for-the-badge)](scripts/build_exe.py)
 [![Donar vía PayPal](https://img.shields.io/badge/Donar-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=thelionblack92%40gmail.com&no_recurring=0&item_name=Apoyo+a+GUI+CMD+Advance+-+Mejoras+y+proximas+actualizaciones&currency_code=USD)
 
-[TOP 10 Insignias](#-top-10-funciones-insignia) · [Qué Reemplaza](#-una-sola-app-reemplaza-10-utilidades) · [Catálogo (76 Comandos)](#-catálogo-completo-10-categorías--76-comandos) · [Instalación](#-instalación-y-uso-ejecutable-portable) · [Roadmap Estable](#-roadmap-hacia-la-primera-versión-estable) · [Apoyar vía PayPal](https://www.paypal.com/donate/?business=thelionblack92%40gmail.com&no_recurring=0&item_name=Apoyo+a+GUI+CMD+Advance+-+Mejoras+y+proximas+actualizaciones&currency_code=USD) · [Contribuir](CONTRIBUTING.md)
+[TOP 10 Insignias](#-top-10-funciones-insignia) · [Qué Reemplaza](#-una-sola-app-reemplaza-10-utilidades) · [Catálogo (77 Comandos)](#-catálogo-completo-10-categorías--77-comandos) · [Instalación](#-instalación-y-uso-ejecutable-portable) · [Roadmap Estable](#-roadmap-hacia-la-primera-versión-estable) · [Apoyar vía PayPal](https://www.paypal.com/donate/?business=thelionblack92%40gmail.com&no_recurring=0&item_name=Apoyo+a+GUI+CMD+Advance+-+Mejoras+y+proximas+actualizaciones&currency_code=USD) · [Contribuir](CONTRIBUTING.md)
 
 </div>
 
 ---
 
-**GUI CMD ADVANCE** es una aplicación de escritorio **Open Source (MIT)** y portable para Windows desarrollada en Python con **`ttkbootstrap`** (temas oficiales **Pulse Dark / Pulse Light** y componentes redondeados 9-slice). Reúne **76 comandos y herramientas avanzadas** en una interfaz gráfica rápida, segura y libre de ventanas negras de consola.
+**GUI CMD ADVANCE** es una aplicación de escritorio **Open Source (MIT)** y portable para Windows desarrollada en Python con **`ttkbootstrap`** (temas oficiales **Pulse Dark / Pulse Light** y componentes redondeados 9-slice). Reúne **77 comandos y herramientas avanzadas** en una interfaz gráfica rápida, segura y libre de ventanas negras de consola.
 
 ![Interfaz Principal Pulse Dark de GUI CMD Advance](docs/images/01_main_interface.png)
 
@@ -113,12 +113,12 @@ Exporta cualquier resultado en un archivo HTML autocontenido con perfil visual a
 
 ---
 
-## Catálogo Completo (10 Categorías — 76 Comandos)
+## Catálogo Completo (10 Categorías — 77 Comandos)
 
 | # | Categoría | Comandos | Perfil de Reporte |
 |---:|---|---:|---|
 | 1 | **Redes y Conectividad** | 13 | `network` |
-| 2 | **Sistema y Procesos** | 7 | `system` |
+| 2 | **Sistema y Procesos** | 8 | `system` |
 | 3 | **Reparación y Mantenimiento** | 6 | `system` |
 | 4 | **Seguridad y Permisos** | 8 | `security` |
 | 5 | **Archivos y Compresión** | 10 | `system` |
@@ -129,10 +129,10 @@ Exporta cualquier resultado en un archivo HTML autocontenido con perfil visual a
 | 10 | **Instaladores Oficiales (Microsoft)** | 3 | `system` |
 
 <details>
-<summary>Desplegar los 76 comandos detallados por categoría</summary>
+<summary>Desplegar los 77 comandos detallados por categoría</summary>
 
 1. **Redes y Conectividad (13):** `Configuración de Red IP (ipconfig)`, `Probar Conectividad y Latencia (ping)`, `Rastrear Ruta de Red (tracert)`, `Diagnóstico de Ruta y Pérdida de Paquetes (pathping)`, `Estadísticas y Conexiones de Red (netstat)`, `Conexiones TCP en Vivo`, `Tabla de Enrutamiento`, `Ver Direcciones MAC de Red (getmac)`, `Tabla de Direcciones IP a MAC (arp)`, `Consultar DNS (nslookup)`, `Limpiar Caché DNS (Flush DNS)`, `Gestor Adaptador de Red`, `Contraseñas WiFi Guardadas`.
-2. **Sistema y Procesos (7):** `Información Detallada del Equipo (systeminfo)`, `Listar Procesos en Ejecución (tasklist)`, `Finalizar / Cerrar Proceso (taskkill)`, `Administrador de Apagado Programado`, `Visor de Eventos del Sistema (Errores/Avisos)`, `Reporte de Batería (Laptops)`, `Auditor y Optimizador de Memoria RAM`.
+2. **Sistema y Procesos (8):** `Información Detallada del Equipo (systeminfo)`, `Listar Procesos en Ejecución (tasklist)`, `Finalizar / Cerrar Proceso (taskkill)`, `Administrador de Apagado Programado`, `Visor de Eventos del Sistema (Errores/Avisos)`, `Reporte de Batería (Laptops)`, `Auditor y Optimizador de Memoria RAM`, `Gestor y Respaldo de Licencias de Windows`.
 3. **Reparación y Mantenimiento (6):** `Reparar Archivos de Sistema Windows (sfc)`, `Reparar Imagen del Sistema Windows (DISM)`, `Reparar Windows Update`, `Reiniciar Explorador de Windows`, `Limpieza Selectiva de Temporales`, `Optimizador y Debloat Windows (Chris Titus WinUtil)`.
 4. **Seguridad y Permisos (8):** `Credenciales de Red (Bóveda)`, `Borrado Seguro Irreversible (SDelete)`, `Gestor de Firewall`, `Verificar Permisos de Archivo/Carpeta (icacls)`, `Conceder Control Total (icacls)`, `Tomar Posesión (takeown)`, `Quitar Solo Lectura (attrib)`, `Forzar Desbloqueo de Archivos`.
 5. **Archivos y Compresión (10):** `Sanitizador de Nombres`, `Búsqueda Avanzada de Texto`, `Comprimir Archivos (7-Zip)`, `Descomprimir Archivo (7-Zip)`, `Analizar Integridad de Archivo`, `Clonado/Copia Segura (Robocopy)`, `Copiar Archivos y Carpetas (xcopy)`, `Listar Archivos y Carpetas (dir)`, `Ver Árbol de Directorios (tree)`, `Gestor de Atributos de Archivos (Ocultar/Sistema)`.

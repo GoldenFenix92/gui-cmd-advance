@@ -205,6 +205,10 @@ if __name__ == "__main__":
             from functions import video_trimmer
             sys.argv.pop(1)
             sys.exit(video_trimmer.main())
+        elif sys.argv[1] == "--run-license-manager":
+            from functions import license_manager
+            sys.argv.pop(1)
+            sys.exit(license_manager.main())
             
     if is_admin():
         hwnd = ctypes.windll.kernel32.GetConsoleWindow()
