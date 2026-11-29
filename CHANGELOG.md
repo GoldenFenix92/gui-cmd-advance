@@ -4,6 +4,13 @@ Todos los cambios notables de **GUI CMD Advance** se documentan en este archivo 
 
 ---
 
+## [2.5.0-beta] — 2026-11-29
+
+### Agregado
+- **Optimizador y Debloat Windows (Chris Titus Tech WinUtil):** nueva integración en **Reparación y Mantenimiento** (76 comandos en total) para lanzar `https://christitus.com/win` (canal **Estable**) o `https://christitus.com/windev` (canal **Desarrollo**) en una sesión elevada de PowerShell con TLS 1.2, soporte opcional de PowerShell 7 (`pwsh.exe`), opción `-NoExit`, advertencia transparente de script remoto MIT y combos inteligentes recomendados.
+
+---
+
 ## [2.4.1-beta] — 2026-11-28
 
 ### Agregado y Mejorado

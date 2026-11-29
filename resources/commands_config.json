@@ -706,6 +706,57 @@
                             "reason": "Tras liberar espacio en temporales/caché, optimiza el SSD (TRIM) o desfragmenta el HDD."
                         }
                     ]
+                },
+                {
+                    "name": "Optimizador y Debloat Windows (Chris Titus WinUtil)",
+                    "description": "Lanza la utilidad Open Source (MIT) Chris Titus Tech Windows Utility (WinUtil) en una ventana elevada de PowerShell para instalar/actualizar apps con Winget, aplicar tweaks de rendimiento y privacidad, gestionar Windows Update y crear ISOs limpias (MicroWin). Requiere conexión a Internet y privilegios de Administrador.",
+                    "command": "powershell -Command \"& {param($branch='stable', [switch]$preferPwsh, [switch]$keepOpen) try { $url = if($branch -eq 'dev'){ 'https://christitus.com/windev' } else { 'https://christitus.com/win' }; $shellExe = Join-Path $env:SystemRoot 'System32\\WindowsPowerShell\\v1.0\\powershell.exe'; if($preferPwsh){ $pwsh = Get-Command pwsh.exe -ErrorAction SilentlyContinue; if($pwsh){ $shellExe = $pwsh.Source } }; $dir = 'C:\\GuiCmdAdvance\\tools'; if(!(Test-Path $dir)){ New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $launcher = Join-Path $dir 'launch_winutil.ps1'; $lines = @('[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12', ('Write-Host ' + [char]39 + 'Descargando e iniciando Chris Titus Tech WinUtil desde ' + $url + '...' + [char]39), ('irm ' + $url + ' | iex')); if($keepOpen){ $lines += ('Read-Host ' + [char]39 + 'Presiona Enter para cerrar esta ventana' + [char]39) }; Set-Content -Path $launcher -Value $lines -Encoding UTF8 -Force; $isAdm = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator); $argArr = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', $launcher); Write-Host ('Lanzando Chris Titus Tech WinUtil (' + $branch + ') usando ' + $shellExe + '...'); Write-Host ('Origen oficial: ' + $url); if($isAdm){ Start-Process -FilePath $shellExe -ArgumentList $argArr -ErrorAction Stop } else { Start-Process -FilePath $shellExe -ArgumentList $argArr -Verb RunAs -ErrorAction Stop }; Write-Host 'Ventana de WinUtil iniciada correctamente.' } catch { Write-Host ('Error al iniciar WinUtil: ' + $_.Exception.Message); exit 1 } }\"",
+                    "args": [
+                        {
+                            "name": "Canal de WinUtil",
+                            "type": "radio_group",
+                            "options": [
+                                {
+                                    "name": "Estable (Recomendado — christitus.com/win)",
+                                    "flag": "-branch stable"
+                                },
+                                {
+                                    "name": "Desarrollo / Preview (christitus.com/windev)",
+                                    "flag": "-branch dev"
+                                }
+                            ],
+                            "description": "El canal Estable es el recomendado para uso diario; Desarrollo incluye funciones experimentales."
+                        },
+                        {
+                            "name": "Preferir PowerShell 7 (pwsh) si está instalado",
+                            "flag": "-preferPwsh",
+                            "type": "checkbox",
+                            "description": "Si tienes PowerShell 7+ instalado, ejecuta WinUtil en pwsh.exe para mayor velocidad."
+                        },
+                        {
+                            "name": "Mantener consola abierta al cerrar (-NoExit)",
+                            "flag": "-keepOpen",
+                            "type": "checkbox",
+                            "description": "Deja abierta la ventana de PowerShell al finalizar WinUtil para revisar mensajes o errores."
+                        }
+                    ],
+                    "warning": {
+                        "level": "caution",
+                        "title": "Script Remoto Oficial de Terceros (Chris Titus WinUtil — MIT)",
+                        "message": "Se descargará y ejecutará en vivo el proyecto Open Source Chris Titus Tech Windows Utility (https://christitus.com/win, licencia MIT). Los tweaks modifican el Registro, servicios y tareas programadas de Windows; se recomienda crear un Punto de Restauración antes de aplicar cambios."
+                    },
+                    "combos": [
+                        {
+                            "command": "Limpieza Selectiva de Temporales",
+                            "when": "after",
+                            "reason": "Limpia archivos temporales residuales después de aplicar optimizaciones o instalar programas con WinUtil."
+                        },
+                        {
+                            "command": "Reparar Archivos de Sistema Windows (sfc)",
+                            "when": "after",
+                            "reason": "Verifica la integridad de los archivos protegidos de Windows si realizaste ajustes profundos del sistema."
+                        }
+                    ]
                 }
             ]
         },

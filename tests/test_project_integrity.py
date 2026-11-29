@@ -549,6 +549,21 @@ class TestProjectIntegrity(unittest.TestCase):
             prev_sd = app.preview_var.get()
             self.assertIn("/l", prev_sd)
             self.assertNotIn("/t", prev_sd)
+
+            # Chris Titus WinUtil: preview con canal dev, pwsh y -NoExit
+            app.cat_var.set("Reparación y Mantenimiento")
+            app.on_category_change("Reparación y Mantenimiento")
+            app.cmd_var.set("Optimizador y Debloat Windows (Chris Titus WinUtil)")
+            app.on_command_change("Optimizador y Debloat Windows (Chris Titus WinUtil)")
+            app.current_args_vars["Canal de WinUtil"]["var"].set("-branch dev")
+            app.current_args_vars["Preferir PowerShell 7 (pwsh) si está instalado"]["var"].set("-preferPwsh")
+            app.current_args_vars["Mantener consola abierta al cerrar (-NoExit)"]["var"].set("-keepOpen")
+            app.update_preview()
+            prev_wu = app.preview_var.get()
+            self.assertIn("https://christitus.com/win", prev_wu)
+            self.assertIn("-branch dev", prev_wu)
+            self.assertIn("-preferPwsh", prev_wu)
+            self.assertIn("-keepOpen", prev_wu)
         finally:
             app.destroy()
 
