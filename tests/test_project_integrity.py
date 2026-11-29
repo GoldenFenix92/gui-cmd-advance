@@ -564,6 +564,23 @@ class TestProjectIntegrity(unittest.TestCase):
             self.assertIn("-branch dev", prev_wu)
             self.assertIn("-preferPwsh", prev_wu)
             self.assertIn("-keepOpen", prev_wu)
+
+            # Raphire Win11Debloat: preview con defaults, restorePoint, silent, pwsh y keepOpen
+            app.cmd_var.set("Limpiador y Debloat Windows 10/11 (Raphire Win11Debloat)")
+            app.on_command_change("Limpiador y Debloat Windows 10/11 (Raphire Win11Debloat)")
+            app.current_args_vars["Modo de Ejecución"]["var"].set("-mode defaults")
+            app.current_args_vars["Crear Punto de Restauración previo (-CreateRestorePoint)"]["var"].set("-restorePoint")
+            app.current_args_vars["Modo Silencioso sin confirmaciones (-Silent, solo Defaults/Lite)"]["var"].set("-silent")
+            app.current_args_vars["Preferir PowerShell 7 (pwsh) si está instalado"]["var"].set("-preferPwsh")
+            app.current_args_vars["Mantener consola abierta al cerrar (Read-Host)"]["var"].set("-keepOpen")
+            app.update_preview()
+            prev_db = app.preview_var.get()
+            self.assertIn("https://debloat.raphi.re/", prev_db)
+            self.assertIn("-mode defaults", prev_db)
+            self.assertIn("-restorePoint", prev_db)
+            self.assertIn("-silent", prev_db)
+            self.assertIn("-preferPwsh", prev_db)
+            self.assertIn("-keepOpen", prev_db)
         finally:
             app.destroy()
 

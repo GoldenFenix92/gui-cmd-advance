@@ -4,6 +4,13 @@ Todos los cambios notables de **GUI CMD Advance** se documentan en este archivo 
 
 ---
 
+## [2.7.0-beta] — 2026-11-29
+
+### Agregado
+- **Limpiador y Debloat Windows 10/11 (Raphire Win11Debloat):** nueva integración en **Reparación y Mantenimiento** (78 comandos totales) que genera un lanzador limpio `-File` (`C:\GuiCmdAdvance\tools\launch_win11debloat.ps1`) para `https://debloat.raphi.re/` (licencia MIT), con modos **Menú Interactivo**, **Defaults (`-RunDefaults`)** y **Lite (`-RunDefaultsLite`)**, creación opcional de **Punto de Restauración (`-CreateRestorePoint`)**, modo silencioso (`-Silent`), soporte de PowerShell 7 (`pwsh.exe`), `Read-Host` al cerrar, advertencia `caution` y combos recomendados.
+
+---
+
 ## [2.6.0-beta] — 2026-11-29
 
 ### Agregado

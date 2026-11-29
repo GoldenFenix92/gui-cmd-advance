@@ -787,6 +787,73 @@
                             "reason": "Verifica la integridad de los archivos protegidos de Windows si realizaste ajustes profundos del sistema."
                         }
                     ]
+                },
+                {
+                    "name": "Limpiador y Debloat Windows 10/11 (Raphire Win11Debloat)",
+                    "description": "Lanza la utilidad Open Source (MIT) Win11Debloat de Raphire (https://debloat.raphi.re/) mediante un lanzador PowerShell (-File) elevado para eliminar bloatware preinstalado, desactivar telemetría/Copilot/sugerencias, restaurar el menú contextual clásico y limpiar la barra de tareas y menú Inicio.",
+                    "command": "powershell -Command \"& {param($mode='interactive', [switch]$restorePoint, [switch]$silent, [switch]$preferPwsh, [switch]$keepOpen) try { $url = 'https://debloat.raphi.re/'; $shellExe = Join-Path $env:SystemRoot 'System32\\WindowsPowerShell\\v1.0\\powershell.exe'; if($preferPwsh){ $pwsh = Get-Command pwsh.exe -ErrorAction SilentlyContinue; if($pwsh){ $shellExe = $pwsh.Source } }; $dir = 'C:\\GuiCmdAdvance\\tools'; if(!(Test-Path $dir)){ New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $launcher = Join-Path $dir 'launch_win11debloat.ps1'; $extra = ''; if($mode -eq 'defaults'){ $extra += ' -RunDefaults' } elseif($mode -eq 'lite'){ $extra += ' -RunDefaultsLite' }; if($restorePoint){ $extra += ' -CreateRestorePoint' }; if($silent -and $mode -ne 'interactive'){ $extra += ' -Silent' }; $sq = [char]39; $inv = '& ([scriptblock]::Create((irm ' + $sq + $url + $sq + ')))' + $extra; $lines = @('[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12', ('Write-Host ' + $sq + 'Descargando e iniciando Raphire Win11Debloat (' + $mode + ')...' + $sq), $inv); if($keepOpen){ $lines += ('Read-Host ' + $sq + 'Presiona Enter para cerrar esta ventana' + $sq) }; Set-Content -Path $launcher -Value $lines -Encoding UTF8 -Force; $isAdm = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator); $argArr = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', $launcher); Write-Host ('Lanzando Raphire Win11Debloat (' + $mode + ') usando ' + $shellExe + '...'); Write-Host ('Origen oficial: ' + $url); if($isAdm){ Start-Process -FilePath $shellExe -ArgumentList $argArr -ErrorAction Stop } else { Start-Process -FilePath $shellExe -ArgumentList $argArr -Verb RunAs -ErrorAction Stop }; Write-Host 'Ventana de Win11Debloat iniciada correctamente.' } catch { Write-Host ('Error al iniciar Win11Debloat: ' + $_.Exception.Message); exit 1 } }\"",
+                    "args": [
+                        {
+                            "name": "Modo de Ejecución",
+                            "type": "radio_group",
+                            "options": [
+                                {
+                                    "name": "Menú Interactivo Completo (Recomendado)",
+                                    "flag": "-mode interactive"
+                                },
+                                {
+                                    "name": "Configuración Recomendada Automática (-RunDefaults)",
+                                    "flag": "-mode defaults"
+                                },
+                                {
+                                    "name": "Configuración Recomendada Lite — Conserva Apps (-RunDefaultsLite)",
+                                    "flag": "-mode lite"
+                                }
+                            ],
+                            "description": "El modo interactivo permite elegir exactamente qué apps y ajustes modificar; Defaults/Lite aplican los perfiles oficiales de Win11Debloat."
+                        },
+                        {
+                            "name": "Crear Punto de Restauración previo (-CreateRestorePoint)",
+                            "flag": "-restorePoint",
+                            "type": "checkbox",
+                            "description": "Crea automáticamente un Punto de Restauración de Windows antes de aplicar los cambios (muy recomendado)."
+                        },
+                        {
+                            "name": "Modo Silencioso sin confirmaciones (-Silent, solo Defaults/Lite)",
+                            "flag": "-silent",
+                            "type": "checkbox",
+                            "description": "Ejecuta Defaults o Lite sin pausas interactivas (se ignora en modo Menú Interactivo)."
+                        },
+                        {
+                            "name": "Preferir PowerShell 7 (pwsh) si está instalado",
+                            "flag": "-preferPwsh",
+                            "type": "checkbox",
+                            "description": "Si tienes PowerShell 7+ instalado, ejecuta Win11Debloat en pwsh.exe."
+                        },
+                        {
+                            "name": "Mantener consola abierta al cerrar (Read-Host)",
+                            "flag": "-keepOpen",
+                            "type": "checkbox",
+                            "description": "Espera a que presiones Enter al terminar para revisar el resumen de cambios realizados."
+                        }
+                    ],
+                    "warning": {
+                        "level": "caution",
+                        "title": "Script Remoto Oficial de Terceros (Raphire Win11Debloat — MIT)",
+                        "message": "Se descargará y ejecutará en vivo el proyecto Open Source Win11Debloat (https://debloat.raphi.re/, licencia MIT). Puede desinstalar apps preinstaladas y modificar el Registro/interfaz de Windows; se recomienda activar 'Crear Punto de Restauración previo'."
+                    },
+                    "combos": [
+                        {
+                            "command": "Reiniciar Explorador de Windows",
+                            "when": "after",
+                            "reason": "Aplica de inmediato los cambios visuales en la barra de tareas, menú Inicio y menú contextual."
+                        },
+                        {
+                            "command": "Limpieza Selectiva de Temporales",
+                            "when": "after",
+                            "reason": "Limpia archivos temporales residuales tras remover aplicaciones preinstaladas."
+                        }
+                    ]
                 }
             ]
         },
